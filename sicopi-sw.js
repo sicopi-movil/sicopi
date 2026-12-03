@@ -1,10 +1,10 @@
-/* SICOPI 5.0.7 — Service Worker: deja SICOPI usable sin conexión una vez instalado.
+/* SICOPI 5.0.8 — Service Worker: deja SICOPI usable sin conexión una vez instalado.
    Solo funciona en http(s), nunca en file:// ni content://. No toca los datos:
    IndexedDB sigue siendo la base; esto solo guarda los archivos en caché. */
-const CACHE = 'sicopi-5.0.7-v1';
+const CACHE = 'sicopi-5.0.8-v1';
 const CORE = [
-  'sicopi_movil_5.0.7_licencias.html',
-  'sicopi-manifest-5.0.7.json',
+  'sicopi_movil_5.0.8_licencias.html',
+  'sicopi-manifest-5.0.8.json',
   'sicopi-icon-192.png',
   'sicopi-icon-512.png',
   'celular-escaner.webp',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(e.request, copy));
         }
         return res;
-      }).catch(() => caches.match('sicopi_movil_5.0.7_licencias.html'));
+      }).catch(() => caches.match('sicopi_movil_5.0.8_licencias.html'));
     })
   );
 });
